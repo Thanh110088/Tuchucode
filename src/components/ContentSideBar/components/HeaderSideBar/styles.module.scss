@@ -1,0 +1,10 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container {
+    @include flex_box_custom(center, center, 10px);
+    flex-direction: column;
+    width: 100%;
+    div {
+        font-size: 18px;
+    }
+}

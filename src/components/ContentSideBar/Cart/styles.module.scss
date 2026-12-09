@@ -1,0 +1,23 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container {
+    padding: 30px 20px 0px 20px;
+    height: 100%;
+    @include flex_box_custom(space-between, stretch, 0px);
+    flex-direction: column;
+    .boxContent {
+        @include flex_box_custom(center, stretch, 0px);
+        flex-direction: column;
+    }
+    .btnButton {
+        width: 100%;
+    }
+    .boxTotal {
+        @include flex_box_custom(space-between, center, 0px);
+        margin-bottom: 8px;
+    }
+    .boxBtn {
+        @include flex_box_custom(center, center, 5px);
+        flex-direction: column;
+    }
+}

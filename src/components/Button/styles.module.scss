@@ -1,0 +1,31 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.btn {
+    @include btn(176px, 42px, $four_color, 3px);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 13px;
+    cursor: pointer;
+
+    &:hover {
+        transition: background-color 300;
+    }
+}
+.primaryBtn {
+    background-color: $primary_color;
+    color: $white_color;
+    &:hover {
+        background-color: $white_color;
+        color: $primary_color;
+        border: 1px solid $four_color;
+    }
+}
+.secondaryBtn {
+    background-color: $white_color;
+    color: $primary_color;
+    border: 1px solid $four_color;
+    &:hover {
+        background-color: $primary_color;
+        color: $white_color;
+    }
+}

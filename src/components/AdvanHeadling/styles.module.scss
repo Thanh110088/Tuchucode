@@ -1,0 +1,35 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container{
+    @include flex_box_custom(center,center,0px);
+    margin:65px 0px 15px;
+    &::before,
+    &::after{
+        content:"";
+        flex:1;
+        height: 3px;
+        border-top: 1px solid #e1e1e1;
+        border-bottom: 1px solid #e1e1e1;
+        background-color: #e1e1e1;
+        margin-top: 30px;
+    }
+    
+}
+.containerMiddleBox{
+    @include flex_box_custom(center,center,0px);
+    flex-direction: column;
+    flex:1;
+    padding:0px 10px;
+    width: 60%;
+    
+    
+}
+.des{
+        font-size: 14px;
+        color: $thr_color;
+        text-transform: uppercase;
+}
+.title{
+    font-size: 24px;
+    color: $primary_color;
+}

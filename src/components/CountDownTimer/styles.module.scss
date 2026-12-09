@@ -1,0 +1,16 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+
+.container {
+    @include flex_box_custom(center, center, 10px);
+    margin: 20px 0;
+}
+
+.box {
+    background-color: $white_color;
+    border: 1px solid #e1e1e1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: $primary_color;
+}

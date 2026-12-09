@@ -1,14 +1,36 @@
-import { useState } from 'react';
-import heroImg from './assets/hero.png';
-import reactLogo from './assets/react.svg';
-import viteLogo from './assets/vite.svg';
-import './App.css';
+import HomePage from "@components/HomePage/Homepage";
+import { SideBarProvider } from "./contexts/SideBar";
+import SideBar from "@components/Sidebar/SideBar";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
+import routers from "@/routers/routers";
+import { Suspense } from "react";
+import ToastProvider from "./contexts/ToastProvider";
 function App() {
-    const [count, setCount] = useState(0);
-    const a = (row) => {};
-
-    return <></>;
+    return (
+        <>
+            <BrowserRouter>
+                <ToastProvider>
+                    <SideBarProvider>
+                        <SideBar />
+                        <Suspense fallback={<div>Loading...</div>}>
+                            <Routes>
+                                {routers.map((item, index) => {
+                                    return (
+                                        <Route
+                                            path={item.path}
+                                            element={<item.component />}
+                                            key={index}
+                                        />
+                                    );
+                                })}
+                            </Routes>
+                        </Suspense>
+                    </SideBarProvider>
+                </ToastProvider>
+            </BrowserRouter>
+        </>
+    );
 }
 
 export default App;

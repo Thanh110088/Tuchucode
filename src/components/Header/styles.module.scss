@@ -1,0 +1,67 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container {
+    @include flex_box_custom(center, center, 0px);
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+.topHeader {
+    position: absolute;
+    top: 0px;
+}
+.fixedHeader {
+    position: fixed;
+    top: -83px;
+    z-index: 900;
+    background-color: $white_color;
+    transform: translateY(83px);
+    transition: transform 0.3s ease-in;
+}
+.containerHeader {
+    width: 100%;
+    max-width: 1250px;
+    height: 83px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.containerLeft {
+    @include flex_box_custom(center, center, 20px);
+}
+.containerRight {
+    @include flex_box_custom(center, center, 20px);
+}
+.containerIcon {
+    @include flex_box_custom(center, center, 20px);
+    cursor: pointer;
+}
+.containerMenu {
+    @include flex_box_custom(center, center, 10px);
+}
+.boxIcon {
+    @include radius_common(50%);
+    @include flex_box_custom(center, center, 0px);
+    width: 26px;
+    height: 26px;
+    background-color: $primary_color;
+}
+.menu {
+    cursor: pointer;
+    padding-top: 8px;
+    font-size: 15px;
+    color: $primary_color;
+}
+.menu::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: $primary_color;
+    transform-origin: right;
+    transform: scale(0);
+    transition: transform 500ms;
+}
+.menu:hover::after {
+    transform: scale(1);
+}

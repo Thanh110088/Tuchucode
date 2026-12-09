@@ -1,0 +1,7 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container {
+    @include flex_box_custom(space-between, center, 10px);
+    margin-top: 10px;
+    flex-wrap: wrap;
+}

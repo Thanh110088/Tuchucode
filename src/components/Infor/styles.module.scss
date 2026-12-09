@@ -1,0 +1,34 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container{
+    @include flex_box_custom(space-between,center,10px);
+    
+    height: 144px;
+    background-color: $primary_color;
+    margin-top: -75px;
+    position: relative;
+    z-index: 1;
+    padding: 20px 55px;
+}
+.containerCard{
+    @include flex_box_custom(center,center,18px);
+    box-sizing: border-box;
+    width: 284px;
+    height: auto;
+    padding:15px
+}
+.containerContent{
+     @include flex_box_custom(center,flex-start,8px);
+     flex-direction: column;
+     text-align: left;
+     font-size: 14px;
+     font-weight: 400;
+     color: $white_color;
+     .title{
+            font-size: 17px;
+        }   
+    .description{
+        font-size: 17px;
+        color: #ffffffc7;
+}
+}
