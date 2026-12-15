@@ -9,10 +9,14 @@ import { ToastContext } from "@contexts/ToastProvider";
 import { register } from "@apis/authService";
 import { signIn } from "@apis/authService";
 import Cookies from "js-cookie";
-import { getInfor } from "@apis/authService";
-function Login() {
-    const [isRegister, setIsRegister] = useState(true);
 
+import { StoreContext } from "@contexts/StoreProvider";
+import { SideBarContext } from "@contexts/SideBar";
+
+function Login() {
+    const [isRegister, setIsRegister] = useState(false);
+    const { setUserId } = useContext(StoreContext);
+    const { setIsOpen, handleGetListProductCart } = useContext(SideBarContext);
     const { container, title, boxRemember, btnLogin, lostPw } = style;
     const { toast } = useContext(ToastContext);
 
@@ -43,9 +47,12 @@ function Login() {
                 await signIn({ username, password })
                     .then((res) => {
                         const { id, refreshToken, token } = res.data;
+                        setIsOpen(false);
                         Cookies.set("id", id);
                         Cookies.set("token", token);
                         Cookies.set("refreshToken", refreshToken);
+                        setUserId(id);
+                        handleGetListProductCart(id, "cart");
                     })
                     .catch((err) => {
                         console.log(err.response?.data?.message);
@@ -59,14 +66,7 @@ function Login() {
         handleSubmit,
         formState: { isSubmitting },
     } = form;
-    useEffect(() => {
-        const id = Cookies.get("id");
-        if (id) {
-            getInfor(id)
-                .then((res) => console.log(res.data))
-                .catch((err) => console.log(err.response?.data));
-        }
-    }, []);
+
     return (
         <div className={container}>
             <div className={title}>{isRegister ? "SIGN UP" : "SIGN IN"}</div>

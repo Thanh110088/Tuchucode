@@ -1,0 +1,20 @@
+.slick-prev,
+.slick-next {
+    color: #333;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+}
+
+.slick-prev:hover,
+.slick-next:hover {
+    color: #000;
+}
+
+.slick-prev {
+    left: 0px;
+}
+
+.slick-next {
+    right: 0px;
+}

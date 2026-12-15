@@ -8,12 +8,15 @@ import Compare from "../ContentSideBar/Compare/Compare";
 import Whislist from "../ContentSideBar/WhishList/Whislist";
 import Cart from "../ContentSideBar/Cart/Cart";
 
+import DetailProduct from "../ContentSideBar/DetailProduct/DetailProduct";
+
 function SideBar() {
     const { container, overlay, sideBar, slideBar, boxIcon } = style;
     const { isOpen, setIsOpen, type, setType } = useContext(SideBarContext);
     const handleToogle = () => {
         setIsOpen(false);
     };
+
     const handleRenderContent = () => {
         switch (type) {
             case "login":
@@ -24,11 +27,13 @@ function SideBar() {
                 return <Whislist />;
             case "cart":
                 return <Cart />;
-
+            case "detail":
+                return <DetailProduct />;
             default:
                 break;
         }
     };
+
     return (
         <div className={container}>
             <div

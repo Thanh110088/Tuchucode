@@ -22,6 +22,7 @@ function HeadlingListProduct({ data }) {
                                     }
                                     name={item.name}
                                     price={item.price}
+                                    details={item}
                                 />
                             );
                         })}

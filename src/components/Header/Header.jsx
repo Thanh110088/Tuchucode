@@ -7,13 +7,15 @@ import { TfiReload } from "react-icons/tfi";
 import { CiHeart } from "react-icons/ci";
 import classNames from "classnames";
 
-import useScrollHandling from "../../hooks/useScrollHandling";
+import useScrollHandling from "@hooks/useScrollHandling";
 import { useContext, useEffect, useState } from "react";
-import { SideBarContext } from "../../contexts/SideBar";
+import { SideBarContext } from "@contexts/SideBar";
+import { StoreContext } from "@contexts/StoreProvider";
 function MyHeader() {
     const [isActive, setIsActive] = useState(false);
-    const { scrollDirection, scrollPosition } = useScrollHandling();
-    const { isOpen, setIsOpen, type, setType } = useContext(SideBarContext);
+    const { scrollPosition } = useScrollHandling();
+    const { setIsOpen, setType, listProduct } = useContext(SideBarContext);
+
     const handleOpenSideBar = (type) => {
         setIsOpen(true);
         setType(type);
@@ -35,6 +37,8 @@ function MyHeader() {
         containerMenu,
         topHeader,
         fixedHeader,
+        boxCart,
+        quantity,
     } = styles;
 
     return (
@@ -93,10 +97,15 @@ function MyHeader() {
                                 style={{ fontSize: "25px" }}
                                 onClick={() => handleOpenSideBar("whishlist")}
                             />
-                            <PiShoppingCartThin
-                                style={{ fontSize: "25px" }}
-                                onClick={() => handleOpenSideBar("cart")}
-                            />
+                            <div className={boxCart}>
+                                <PiShoppingCartThin
+                                    style={{ fontSize: "25px" }}
+                                    onClick={() => handleOpenSideBar("cart")}
+                                />
+                                <div className={quantity}>
+                                    {listProduct.length}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -1,19 +1,61 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import style from "./styles.module.scss";
-function ItemProduct() {
-    const { container, boxContent, title, price, size } = style;
+import { MdOutlineClose } from "react-icons/md";
+import { deleteItem } from "@apis/cartService";
+import { SideBarContext } from "@contexts/SideBar";
+import LoadingTextCommon from "@components/LoadingTextCommon/LoadingTextCommon";
+function ItemProduct({
+    src,
+    nameProduct,
+    priceProduct,
+    skuProduct,
+    sizeProduct,
+    quantityProduct,
+    productId,
+    userId,
+}) {
+    const [isDelete, setIsDelete] = useState(false);
+    const { handleGetListProductCart } = useContext(SideBarContext);
+    const {
+        container,
+        boxContent,
+        title,
+        price,
+        size,
+        boxClose,
+        overlayLoading,
+    } = style;
+    const handleRemoveItem = () => {
+        setIsDelete(true);
+        deleteItem({ userId, productId })
+            .then((res) => {
+                setIsDelete(false);
+                handleGetListProductCart(userId, "cart");
+            })
+            .catch((err) => {
+                console.log(err);
+                setIsDelete(false);
+            });
+    };
     return (
         <div className={container}>
-            <img
-                src='https://xstore.8theme.com/elementor2/marseille04/wp-content/uploads/sites/2/2022/12/Image-16.1-min.jpg'
-                alt='img'
-            />
-            <div className={boxContent}>
-                <div className={title}>title of product</div>
-                <div className={size}>Size:99</div>
-                <div className={price}>$119.99</div>
-                <div className={price}>SKU:12345</div>
+            <div className={boxClose} onClick={handleRemoveItem}>
+                <MdOutlineClose />
             </div>
+            <img src={src} alt='img' />
+            <div className={boxContent}>
+                <div className={title}>{nameProduct}</div>
+                <div className={size}>Size:{sizeProduct}</div>
+                <div className={price}>
+                    {quantityProduct}x${priceProduct}
+                </div>
+                <div className={price}>SKU:{skuProduct}</div>
+            </div>
+            {isDelete && (
+                <div className={overlayLoading}>
+                    <LoadingTextCommon />
+                </div>
+            )}
         </div>
     );
 }

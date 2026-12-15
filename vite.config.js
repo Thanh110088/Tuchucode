@@ -20,6 +20,7 @@ export default defineConfig({
             "@contexts": path.resolve(import.meta.dirname, "src/contexts"),
             "@hooks": path.resolve(import.meta.dirname, "src/hooks"),
             "@schemas": path.resolve(import.meta.dirname, "src/schemas"),
+            "@pages": path.resolve(import.meta.dirname, "src/pages"),
         },
     },
 });

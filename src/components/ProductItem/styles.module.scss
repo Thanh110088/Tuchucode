@@ -47,8 +47,9 @@
     }
 }
 .detail {
-    @include flex_box_custom(center, flex-start, 6px);
+    @include flex_box_custom(center, stretch, 6px);
     flex-direction: column;
+    width: 100%;
 }
 .title {
     color: $four_color;
@@ -59,4 +60,49 @@
     font-size: 14px;
     color: $thr_color;
     font-weight: 400;
+}
+.boxSize {
+    @include flex_box_custom(center, center, 10px);
+    .size {
+        margin-top: 10px;
+        border: 1px solid #e1e1e1;
+        padding: 5px 6px;
+        cursor: pointer;
+        &:hover {
+            border: 1px solid $four_color;
+        }
+    }
+}
+.isActiveSize {
+    border: 1px solid $four_color !important;
+}
+.btnClear {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.textCenter {
+    text-align: center;
+}
+.btn {
+    display: block;
+    width: 142px;
+    margin: 10px auto;
+}
+.containerItem {
+    @include flex_box_custom(flex-start, center, 10px);
+    .boxImage {
+        width: 430px; // ảnh to ra giống trong hình
+        height: 500px;
+        flex-shrink: 0;
+    }
+    .content {
+        @include flex_box_custom(center, flex-start, 0px);
+        flex-direction: column;
+    }
+    .btn {
+        margin: 10px 0 0 0; // bỏ margin auto để nút ADD TO CART nằm sát trái
+    }
 }
