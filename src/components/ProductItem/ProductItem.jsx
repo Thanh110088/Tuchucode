@@ -130,26 +130,34 @@ function Productitem({
                 </div>
             </div>
             <div className={content}>
-                <div className={boxSize}>
-                    {details?.size.map((item) => {
-                        return (
-                            <div
-                                className={cls(size, {
-                                    [isActiveSize]: sizeChoose === item.name,
-                                })}
-                                key={item.name}
-                                onClick={() => handleChooseSize(item.name)}
-                            >
-                                {item.name}
+                {!isHomePage && (
+                    <>
+                        <div className={boxSize}>
+                            {details?.size.map((item) => {
+                                return (
+                                    <div
+                                        className={cls(size, {
+                                            [isActiveSize]:
+                                                sizeChoose === item.name,
+                                        })}
+                                        key={item.name}
+                                        onClick={() =>
+                                            handleChooseSize(item.name)
+                                        }
+                                    >
+                                        {item.name}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        {sizeChoose && (
+                            <div className={btnClear} onClick={handleClearSize}>
+                                Clear
                             </div>
-                        );
-                    })}
-                </div>
-                {sizeChoose && (
-                    <div className={btnClear} onClick={handleClearSize}>
-                        Clear
-                    </div>
+                        )}
+                    </>
                 )}
+
                 <div className={detail}>
                     <div
                         className={cls(title, {

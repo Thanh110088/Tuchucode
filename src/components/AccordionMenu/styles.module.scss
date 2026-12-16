@@ -1,0 +1,30 @@
+@use "@style/mixin.scss" as *;
+@use "@style/variable.scss" as *;
+.container {
+    .title {
+        @include flex_box_custom(flex-start, center, 10px);
+        font-size: 14px;
+        padding: 9px 15px;
+        color: #404040;
+        cursor: pointer;
+        &:hover {
+            -color: #9e9e9e;
+        }
+    }
+    .activeTitle {
+        background-color: #f7f7f7;
+    }
+    .contentMenu {
+        height: 0;
+        padding: 0 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    .isActive {
+        height: auto; // nếu muốn trượt mượt hơn thì dùng max-height: 300px;
+        padding: 10px 15px;
+    }
+    .borderBottom {
+        border-bottom: 1px solid #e1e1e1;
+    }
+}

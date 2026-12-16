@@ -1,6 +1,12 @@
 import styles from "./styles.module.scss";
 import classNames from "classnames";
-function MyButton({ content, className, isPrimary = true, ...props }) {
+function MyButton({
+    content,
+    className,
+    isPrimary = true,
+    customClassName = false,
+    ...props
+}) {
     const { btn, primaryBtn, secondaryBtn } = styles;
     return (
         <button
@@ -8,6 +14,7 @@ function MyButton({ content, className, isPrimary = true, ...props }) {
             className={classNames(btn, className, {
                 [primaryBtn]: isPrimary,
                 [secondaryBtn]: !isPrimary,
+                [customClassName]: customClassName,
             })}
         >
             {content}

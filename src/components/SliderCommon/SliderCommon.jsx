@@ -6,12 +6,14 @@ import "slick-carousel/slick/slick-theme.css";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { MdKeyboardArrowLeft } from "react-icons/md";
 import "./style.css";
-function SliderCommon({ data }) {
+import Productitem from "@components/ProductItem/ProductItem";
+
+function SliderCommon({ data, isProductItem = false, slideShow = 1 }) {
     var settings = {
         dots: false,
         infinite: true,
         speed: 500,
-        slidesToShow: 1,
+        slidesToShow: slideShow,
         slidesToScroll: 1,
         nextArrow: <MdKeyboardArrowRight />,
         prevArrow: <MdKeyboardArrowLeft />,
@@ -21,9 +23,22 @@ function SliderCommon({ data }) {
         <Slider {...settings}>
             {data?.map((item, index) => {
                 return (
-                    <div key={index}>
-                        <img src={item} alt={`Slide ${index}`} />
-                    </div>
+                    <>
+                        {isProductItem ? (
+                            <Productitem
+                                src={item.image}
+                                prev={item.Image}
+                                name={item.name}
+                                price={item.price}
+                                details={item}
+                                isHomePage={false}
+                            />
+                        ) : (
+                            <div key={index}>
+                                <img src={item} alt={`Slide ${index}`} />
+                            </div>
+                        )}
+                    </>
                 );
             })}
         </Slider>
