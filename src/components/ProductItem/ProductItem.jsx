@@ -9,8 +9,9 @@ import Cookies from "js-cookie";
 import { useContext, useState } from "react";
 import { ToastContext } from "@contexts/ToastProvider";
 import { SideBarContext } from "@contexts/SideBar";
-import { addProductToCart } from "../../apis/cartService";
+
 import { useNavigate } from "react-router-dom";
+import { handleAddProductToCart } from "../../ultis/helper";
 function Productitem({
     src,
     prevSrc,
@@ -45,6 +46,7 @@ function Productitem({
         handleGetListProductCart,
         setDetailProduct,
         listProduct,
+        setIsLoading,
     } = useContext(SideBarContext);
     const [sizeChoose, setSizeChoose] = useState("");
     const handleChooseSize = (size) => {
@@ -54,37 +56,19 @@ function Productitem({
         setSizeChoose("");
     };
     const navigate = useNavigate();
-    const userId = Cookies.get("id");
     const handleAddToCart = () => {
-        if (!userId) {
-            setIsOpen(true);
-            setType("login");
-            handleGetListProductCart(Cookies.get("id"), "cart");
-            toast.warning("vui long dang nhap de them san pham");
-        }
-        if (!sizeChoose) {
-            toast.warning("vui long chon size de them san pham");
-            return;
-        }
-        console.log(details);
-        const data = {
-            userId: id,
-            productId: details?._id,
-            quantity: 1,
-            size: sizeChoose,
-        };
-
-        addProductToCart(data)
-            .then((res) => {
-                setIsOpen(true);
-                setType("cart");
-                handleGetListProductCart(Cookies.get("id"), "cart");
-
-                toast.success("Add to cart success fully");
-            })
-            .catch((err) => {
-                console.log(err);
-            });
+        const currentUserId = Cookies.get("id");
+        handleAddProductToCart(
+            currentUserId,
+            setIsOpen,
+            setType,
+            handleGetListProductCart,
+            toast,
+            sizeChoose,
+            details?._id,
+            1,
+            setIsLoading
+        );
     };
     const handleShowDetailProductSideBar = () => {
         setIsOpen(true);
@@ -99,19 +83,22 @@ function Productitem({
     };
 
     return (
-        <div
-            className={isShowGrid ? "" : containerItem}
-            style={{ cursor: "pointer" }}
-            onClick={handleNavigateToDetailPage}
-        >
-            <div className={boxImage}>
+        <div className={isShowGrid ? "" : containerItem}>
+            <div
+                className={boxImage}
+                style={{ cursor: "pointer" }}
+                onClick={handleNavigateToDetailPage}
+            >
                 <img src={src} alt='src' />
                 <img
                     src={prevSrc}
                     alt='prevSrc'
                     className={showImageWhenHover}
                 />
-                <div className={showFncWhenHover}>
+                <div
+                    className={showFncWhenHover}
+                    onClick={(e) => e.stopPropagation()}
+                >
                     <div className={boxIcon}>
                         <img src={suitIcon} alt='suitIcon' />
                     </div>
@@ -163,6 +150,8 @@ function Productitem({
                         className={cls(title, {
                             [textCenter]: !isHomePage && isShowGrid,
                         })}
+                        style={{ cursor: "pointer" }}
+                        onClick={handleNavigateToDetailPage}
                     >
                         {name}
                     </div>
@@ -178,7 +167,7 @@ function Productitem({
                     <MyButton
                         content={"ADD TO CART"}
                         className={btn}
-                        onClick={() => handleAddToCart()}
+                        onClick={handleAddToCart}
                     />
                 )}
             </div>

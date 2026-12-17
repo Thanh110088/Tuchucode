@@ -4,4 +4,12 @@ const getProducts = async (params) => {
     const res = await axiosClient.get("/product", { params });
     return res.data;
 };
-export { getProducts };
+const getDetailProducts = async (id) => {
+    const res = await axiosClient.get(`/product/${id}`);
+    return res.data;
+};
+const getRealtedProducts = async (id) => {
+    const res = await axiosClient.get(`/related-products/${id}`);
+    return res.data;
+};
+export { getProducts, getDetailProducts, getRealtedProducts };
